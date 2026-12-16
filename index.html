@@ -363,17 +363,17 @@
         if (!appData.webhookUrl) { updateSyncStatus(); return; }
         updateSyncStatus('Syncing...');
         clearTimeout(syncTimeout);
-        syncTimeout = setTimeout(pushToGoogleSheet, 1500);
+        syncTimeout = setTimeout(pushToGoogleSheet, 3000);
       }
 
       async function pushToGoogleSheet() {
         if (!appData.webhookUrl) return;
         if (!navigator.onLine) { updateSyncStatus('Offline - Saved Locally'); return; }
-        const payload = {
+          const payload = {
           sessionId: appData.sessionId,
           timestamp: new Date().toLocaleString(),
           date: new Date().toLocaleDateString(),
-          categories: appData.cards.map(c => ({ name: c.name, count: c.count }))
+          categories: appData.cards.map(c => ({ id: c.id, name: c.name, count: c.count }))
         };
         try {
           await fetch(appData.webhookUrl, {
