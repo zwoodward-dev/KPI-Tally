@@ -1,76 +1,15 @@
-### Updated Google Apps Script (Fixed Array Indexing)
-Make sure your Google Apps Script matches this exact code so every **Master Reset** creates a clean new line below your previous session:
-
+#### 2. `sw.js`
 ```javascript
-function doPost(e) {
-  const lock = LockService.getScriptLock();
-  lock.tryLock(10000);
+const CACHE_NAME = 'shift-tally-v1';
+const ASSETS = ['./', './index.html'];
 
-  try {
-    const data = JSON.parse(e.postData.contents);
-    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
+});
 
-    // Ensure fixed starting columns exist in Row 1
-    if (sheet.getLastRow() === 0) {
-      sheet.getRange(1, 1, 1, 4).setValues([["Session ID", "Date", "Last Updated", "Total"]]);
-      sheet.getRange(1, 1, 1, 4).setFontWeight("bold");
-    }
-
-    // Read current header row
-    let lastCol = Math.max(4, sheet.getLastColumn());
-    let headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
-
-    // Automatically add any new custom category names to Row 1
-    data.categories.forEach(cat => {
-      if (headers.indexOf(cat.name) === -1) {
-        lastCol++;
-        sheet.getRange(1, lastCol).setValue(cat.name).setFontWeight("bold");
-        headers.push(cat.name);
-      }
-    });
-
-    // Find existing row for this session, or create a new row at the bottom
-    const lastRow = sheet.getLastRow();
-    let targetRow = -1;
-
-    if (lastRow > 1) {
-      const sessionIds = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
-      for (let i = 0; i < sessionIds.length; i++) {
-        if (sessionIds[i][0] === data.sessionId) {
-          targetRow = i + 2;
-          break;
-        }
-      }
-    }
-
-    if (targetRow === -1) {
-      targetRow = lastRow + 1;
-    }
-
-    // Build updated row values
-    const rowValues = new Array(headers.length).fill("");
-    rowValues[0] = data.sessionId;
-    rowValues[1] = data.date;
-    rowValues[2] = data.timestamp;
-
-    let total = 0;
-    data.categories.forEach(cat => {
-      const colIndex = headers.indexOf(cat.name);
-      if (colIndex !== -1) {
-        rowValues[colIndex] = cat.count;
-        total += Number(cat.count) || 0;
-      }
-    });
-    rowValues[3] = total;
-
-    sheet.getRange(targetRow, 1, 1, rowValues.length).setValues([rowValues]);
-
-    return ContentService.createTextOutput(JSON.stringify({ status: "success" }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } finally {
-    lock.releaseLock();
-  }
-}
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    caches.match(e.request).then((res) => res || fetch(e.request))
+  );
+});
