@@ -10,288 +10,59 @@
   <link rel="manifest" id="manifest-placeholder" />
   <style>
     :root {
-      --bg: #0d0d0d;
-      --header-bg: #161616;
-      --border: #2c2c2c;
-      --text: #ffffff;
-      --muted: #a0a0a0;
-      --yellow-btn: #eab308;
-      --yellow-btn-active: #ca8a04;
-      --card-black: #18181b;
-      --card-blue: #0f2942;
-      --card-green: #0f3622;
-      --card-orange: #431d07;
+      --bg: #0d0d0d; --header-bg: #161616; --border: #2c2c2c; --text: #ffffff; --muted: #a0a0a0;
+      --yellow-btn: #eab308; --yellow-btn-active: #ca8a04;
+      --card-black: #18181b; --card-blue: #0f2942; --card-green: #0f3622; --card-orange: #431d07;
     }
-
-    * {
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--header-bg);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .icon-btn {
-      background: #262626;
-      color: #ffffff;
-      border: 1px solid #3a3a3a;
-      border-radius: 10px;
-      width: 44px;
-      height: 44px;
-      font-size: 1.5rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header { position: sticky; top: 0; z-index: 20; background: var(--header-bg); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+    .icon-btn { background: #262626; color: #fff; border: 1px solid #3a3a3a; border-radius: 10px; width: 44px; height: 44px; font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .icon-btn:active { opacity: 0.75; }
-
     .header-center { text-align: center; }
     .header-title { font-size: 1.1rem; font-weight: 700; }
     .sync-status { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
-
-    main {
-      padding: 12px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      align-items: start;
-    }
-
-    .tally-card {
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      transition: background-color 0.2s ease;
-    }
-
+    main { padding: 12px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-items: start; }
+    .tally-card { border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; transition: background-color 0.2s ease; }
     .bg-black { background-color: var(--card-black); }
     .bg-blue { background-color: var(--card-blue); }
     .bg-green { background-color: var(--card-green); }
     .bg-orange { background-color: var(--card-orange); }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #ffffff;
-      word-break: break-word;
-      line-height: 1.25;
-      padding-top: 4px;
-    }
-
-    .card-menu-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      width: 34px;
-      height: 34px;
-      font-size: 1.15rem;
-      flex-shrink: 0;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .card-count {
-      font-size: 2.75rem;
-      font-weight: 800;
-      color: #ffffff;
-      text-align: center;
-      margin: 14px 0;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
-
-    .add-btn {
-      width: 100%;
-      background: var(--yellow-btn);
-      color: #ffffff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
-      border: none;
-      border-radius: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      transition: transform 0.05s, background-color 0.1s;
-    }
-
-    .add-btn:active {
-      background: var(--yellow-btn-active);
-      transform: scale(0.98);
-    }
-
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .card-title { font-size: 1rem; font-weight: 700; color: #fff; word-break: break-word; line-height: 1.25; padding-top: 4px; }
+    .card-menu-btn { background: rgba(255,255,255,0.1); color: #fff; border: none; border-radius: 8px; width: 34px; height: 34px; font-size: 1.15rem; flex-shrink: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .card-count { font-size: 2.75rem; font-weight: 800; color: #fff; text-align: center; margin: 14px 0; font-variant-numeric: tabular-nums; line-height: 1; }
+    .add-btn { width: 100%; background: var(--yellow-btn); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.65); border: none; border-radius: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; user-select: none; }
+    .add-btn:active { background: var(--yellow-btn-active); transform: scale(0.98); }
     .size-1 { height: 54px; font-size: 1.4rem; }
     .size-1-5 { height: 81px; font-size: 1.75rem; }
     .size-2 { height: 108px; font-size: 2.1rem; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 50;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-
-    .modal {
-      background: #1c1c1e;
-      border: 1px solid #333;
-      border-radius: 18px;
-      width: 100%;
-      max-width: 400px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .modal h2 {
-      margin: 0;
-      font-size: 1.2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field label {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .field input[type="text"],
-    .field input[type="number"],
-    .field input[type="url"] {
-      background: #121212;
-      border: 1px solid #383838;
-      border-radius: 10px;
-      padding: 12px;
-      color: #ffffff;
-      font-size: 1rem;
-      width: 100%;
-    }
-
-    .option-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .color-group {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .pill-btn {
-      padding: 10px;
-      border-radius: 10px;
-      border: 2px solid #383838;
-      background: #121212;
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .pill-btn.active {
-      border-color: var(--yellow-btn);
-      background: #2a2510;
-    }
-
-    .action-btn {
-      padding: 14px;
-      border-radius: 12px;
-      border: none;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: #ffffff;
-      background: #2c2c2e;
-      width: 100%;
-    }
-
-    .action-btn.primary {
-      background: var(--yellow-btn);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-    }
-
-    .action-btn.danger {
-      background: #7f1d1d;
-    }
-
-    .divider {
-      border: none;
-      border-top: 1px solid #2e2e2e;
-      margin: 4px 0;
-    }
-
-    .toggle-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.95rem;
-    }
+    .modal { background: #1c1c1e; border: 1px solid #333; border-radius: 18px; width: 100%; max-width: 400px; padding: 20px; display: flex; flex-direction: column; gap: 14px; max-height: 90vh; overflow-y: auto; }
+    .modal h2 { margin: 0; font-size: 1.2rem; display: flex; justify-content: space-between; align-items: center; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .field input { background: #121212; border: 1px solid #383838; border-radius: 10px; padding: 12px; color: #fff; font-size: 1rem; width: 100%; }
+    .option-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .color-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .pill-btn { padding: 10px; border-radius: 10px; border: 2px solid #383838; background: #121212; color: #fff; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .pill-btn.active { border-color: var(--yellow-btn); background: #2a2510; }
+    .action-btn { padding: 14px; border-radius: 12px; border: none; font-size: 1rem; font-weight: 700; cursor: pointer; color: #fff; background: #2c2c2e; width: 100%; }
+    .action-btn.primary { background: var(--yellow-btn); text-shadow: 0 1px 2px rgba(0,0,0,0.6); }
+    .action-btn.danger { background: #7f1d1d; }
+    .divider { border: none; border-top: 1px solid #2e2e2e; margin: 4px 0; }
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; }
   </style>
 </head>
 <body>
-
   <header>
     <button type="button" class="icon-btn" id="add-category-btn" title="Add Category">+</button>
     <div class="header-center">
       <div class="header-title">Shift Tally</div>
       <div class="sync-status" id="sync-status">Local Only</div>
     </div>
-    <button type="button" class="icon-btn" id="global-settings-btn" title="Settings & Master Reset">&#9881;</button>
+    <button type="button" class="icon-btn" id="global-settings-btn" title="Settings">&#9881;</button>
   </header>
 
   <main id="tally-grid"></main>
@@ -302,17 +73,14 @@
         <span>Category Settings</span>
         <button type="button" class="icon-btn" id="close-card-modal" style="width:34px;height:34px;font-size:1.1rem;">&times;</button>
       </h2>
-
       <div class="field">
         <label>Category Name</label>
         <input type="text" id="edit-name" placeholder="e.g., Floor Drops" />
       </div>
-
       <div class="field">
         <label>Addition Increment (+)</label>
         <input type="number" id="edit-increment" min="1" step="1" value="1" />
       </div>
-
       <div class="field">
         <label>Addition Button Size</label>
         <div class="option-group" id="size-options">
@@ -321,7 +89,6 @@
           <button type="button" class="pill-btn" data-size="2">2x</button>
         </div>
       </div>
-
       <div class="field">
         <label>Box Background Color</label>
         <div class="color-group" id="color-options">
@@ -331,7 +98,6 @@
           <button type="button" class="pill-btn" data-color="orange" style="background:#431d07;">Dark Orange</button>
         </div>
       </div>
-
       <button type="button" class="action-btn primary" id="save-card-btn">Save Changes</button>
       <hr class="divider" />
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
@@ -341,30 +107,333 @@
       <button type="button" class="action-btn danger" id="delete-card-btn">Delete Category</button>
     </div>
   </div>
-
   <div class="modal-backdrop" id="global-modal">
     <div class="modal">
       <h2>
-        <span>Settings [ & ] Master Reset</span>
+        <span>Settings &amp; Master Reset</span>
         <button type="button" class="icon-btn" id="close-global-modal" style="width:34px;height:34px;font-size:1.1rem;">&times;</button>
       </h2>
-
       <button type="button" class="action-btn danger" id="master-reset-btn">Master Reset (Zero All &amp; New Sheet Row)</button>
       <hr class="divider" />
-
       <div class="field">
         <label>Google Sheets Web App URL</label>
         <input type="url" id="webhook-url" placeholder="https://google.com" />
       </div>
-
       <div class="toggle-row">
         <span>Vibrate on tap</span>
         <input type="checkbox" id="vibrate-toggle" style="width:20px;height:20px;" />
       </div>
-
       <div class="toggle-row">
         <span>Keep screen awake</span>
         <input type="checkbox" id="wakelock-toggle" style="width:20px;height:20px;" />
       </div>
+      <button type="button" class="action-btn primary" id="save-global-btn">Save Settings</button>
+      <hr class="divider" />
+      <button type="button" class="action-btn" id="export-csv-btn">Download / Share CSV</button>
+      <button type="button" class="action-btn" id="sync-now-btn">Force Sync Now</button>
+    </div>
+  </div>
 
-[ ]
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const iconData = "data:image/svg+xml;utf8,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23eab308'/%3E%3Ctext x='50' y='68' font-size='52' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3E+1%3C/text%3E%3C/svg%3E";
+        const manifest = {
+          name: "Shift Tally",
+          short_name: "Tally",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#0d0d0d",
+          theme_color: "#0d0d0d",
+          icons: [{ src: iconData, sizes: "192x192", type: "image/svg+xml" }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        document.getElementById('manifest-placeholder').setAttribute('href', URL.createObjectURL(blob));
+      } catch (e) {}
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+      function generateSessionId() {
+        return 'shift_' + new Date().toISOString().slice(0, 10) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function getDefaultState() {
+        return {
+          sessionId: generateSessionId(),
+          webhookUrl: '',
+          vibrate: true,
+          wakeLock: false,
+          cards: [{ id: 'cat_1', name: 'Category 1', count: 0, increment: 1, size: '1', color: 'black' }]
+        };
+      }
+
+      let appData;
+      try {
+        const saved = JSON.parse(localStorage.getItem('tally_app_v3'));
+        appData = (saved && Array.isArray(saved.cards) && saved.cards.length > 0) ? saved : getDefaultState();
+      } catch (e) {
+        appData = getDefaultState();
+      }
+
+      let editingCardId = null;
+      let syncTimeout = null;
+      let wakeLockObj = null;
+
+      function saveData(triggerSync = true) {
+        localStorage.setItem('tally_app_v3', JSON.stringify(appData));
+        if (triggerSync) queueSync();
+      }
+
+      const gridEl = document.getElementById('tally-grid');
+
+      function renderGrid() {
+        gridEl.innerHTML = '';
+        appData.cards.forEach(card => {
+          const sizeClass = card.size === '1.5' ? 'size-1-5' : card.size === '2' ? 'size-2' : 'size-1';
+          const div = document.createElement('div');
+          div.className = 'tally-card bg-' + (card.color || 'black');
+
+          const topDiv = document.createElement('div');
+          topDiv.className = 'card-top';
+
+          const titleDiv = document.createElement('div');
+          titleDiv.className = 'card-title';
+          titleDiv.textContent = card.name;
+
+          const menuBtn = document.createElement('button');
+          menuBtn.type = 'button';
+          menuBtn.className = 'card-menu-btn';
+          menuBtn.innerHTML = '&#9776;';
+          menuBtn.addEventListener('click', () => openCardModal(card.id));
+
+          topDiv.appendChild(titleDiv);
+          topDiv.appendChild(menuBtn);
+
+          const countDiv = document.createElement('div');
+          countDiv.className = 'card-count';
+          countDiv.textContent = card.count;
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'add-btn ' + sizeClass;
+          addBtn.textContent = '+' + card.increment;
+          addBtn.addEventListener('click', () => {
+            card.count += Number(card.increment) || 1;
+            if (appData.vibrate && navigator.vibrate) navigator.vibrate(25);
+            saveData(true);
+            renderGrid();
+          });
+
+          div.appendChild(topDiv);
+          div.appendChild(countDiv);
+          div.appendChild(addBtn);
+          gridEl.appendChild(div);
+        });
+      }
+
+      document.getElementById('add-category-btn').addEventListener('click', () => {
+        const nextNum = appData.cards.length + 1;
+        appData.cards.push({
+          id: 'cat_' + Date.now(),
+          name: 'Category ' + nextNum,
+          count: 0,
+          increment: 1,
+          size: '1',
+          color: 'black'
+        });
+        saveData(true);
+        renderGrid();
+      });
+
+      function openCardModal(id) {
+        const card = appData.cards.find(c => c.id === id);
+        if (!card) return;
+        editingCardId = id;
+        document.getElementById('edit-name').value = card.name;
+        document.getElementById('edit-increment').value = card.increment;
+        document.querySelectorAll('#size-options .pill-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.size === String(card.size));
+        });
+        document.querySelectorAll('#color-options .pill-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.color === (card.color || 'black'));
+        });
+        document.getElementById('card-modal').classList.add('open');
+      }
+
+      function closeModals() {
+        document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+        editingCardId = null;
+      }
+
+      document.getElementById('close-card-modal').addEventListener('click', closeModals);
+      document.getElementById('close-global-modal').addEventListener('click', closeModals);
+
+      document.querySelectorAll('#size-options .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#size-options .pill-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      document.querySelectorAll('#color-options .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#color-options .pill-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      document.getElementById('save-card-btn').addEventListener('click', () => {
+        const card = appData.cards.find(c => c.id === editingCardId);
+        if (!card) return;
+        card.name = document.getElementById('edit-name').value.trim() || 'Category';
+        card.increment = Math.max(1, parseInt(document.getElementById('edit-increment').value, 10) || 1);
+        const activeSize = document.querySelector('#size-options .pill-btn.active');
+        if (activeSize) card.size = activeSize.dataset.size;
+        const activeColor = document.querySelector('#color-options .pill-btn.active');
+        if (activeColor) card.color = activeColor.dataset.color;
+        saveData(true);
+        renderGrid();
+        closeModals();
+      });
+
+      document.getElementById('undo-tap-btn').addEventListener('click', () => {
+        const card = appData.cards.find(c => c.id === editingCardId);
+        if (!card) return;
+        card.count = Math.max(0, card.count - (Number(card.increment) || 1));
+        saveData(true);
+        renderGrid();
+        closeModals();
+      });
+
+      document.getElementById('reset-card-btn').addEventListener('click', () => {
+        const card = appData.cards.find(c => c.id === editingCardId);
+        if (!card) return;
+        card.count = 0;
+        saveData(true);
+        renderGrid();
+        closeModals();
+      });
+
+      document.getElementById('delete-card-btn').addEventListener('click', () => {
+        if (appData.cards.length <= 1) return alert('You must keep at least one category box.');
+        if (confirm('Delete this category box?')) {
+          appData.cards = appData.cards.filter(c => c.id !== editingCardId);
+          saveData(true);
+          renderGrid();
+          closeModals();
+        }
+      });
+      document.getElementById('global-settings-btn').addEventListener('click', () => {
+        document.getElementById('webhook-url').value = appData.webhookUrl || '';
+        document.getElementById('vibrate-toggle').checked = !!appData.vibrate;
+        document.getElementById('wakelock-toggle').checked = !!appData.wakeLock;
+        document.getElementById('global-modal').classList.add('open');
+      });
+
+      document.getElementById('save-global-btn').addEventListener('click', () => {
+        appData.webhookUrl = document.getElementById('webhook-url').value.trim();
+        appData.vibrate = document.getElementById('vibrate-toggle').checked;
+        appData.wakeLock = document.getElementById('wakelock-toggle').checked;
+        applyWakeLock();
+        saveData(true);
+        updateSyncStatus();
+        closeModals();
+      });
+
+      document.getElementById('master-reset-btn').addEventListener('click', () => {
+        if (confirm('Master Reset: Zero all tallies and start a new row on your Google Sheet?')) {
+          appData.sessionId = generateSessionId();
+          appData.cards.forEach(c => c.count = 0);
+          saveData(false);
+          renderGrid();
+          closeModals();
+          if (appData.webhookUrl) pushToGoogleSheet();
+        }
+      });
+
+      const statusEl = document.getElementById('sync-status');
+
+      function updateSyncStatus(msg) {
+        if (msg) { statusEl.textContent = msg; return; }
+        statusEl.textContent = appData.webhookUrl ? 'Google Sheet Connected' : 'Local Only (No Sheet URL)';
+      }
+
+      function queueSync() {
+        if (!appData.webhookUrl) { updateSyncStatus(); return; }
+        updateSyncStatus('Syncing...');
+        clearTimeout(syncTimeout);
+        syncTimeout = setTimeout(pushToGoogleSheet, 1500);
+      }
+
+      async function pushToGoogleSheet() {
+        if (!appData.webhookUrl) return;
+        if (!navigator.onLine) { updateSyncStatus('Offline - Saved Locally'); return; }
+        const payload = {
+          sessionId: appData.sessionId,
+          timestamp: new Date().toLocaleString(),
+          date: new Date().toLocaleDateString(),
+          categories: appData.cards.map(c => ({ name: c.name, count: c.count }))
+        };
+        try {
+          await fetch(appData.webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify(payload)
+          });
+          updateSyncStatus('Synced ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+        } catch (err) {
+          updateSyncStatus('Sync Queued (Retry on next tap)');
+        }
+      }
+
+      document.getElementById('sync-now-btn').addEventListener('click', () => {
+        if (!appData.webhookUrl) return alert('Paste your Google Apps Script URL first.');
+        pushToGoogleSheet();
+        closeModals();
+      });
+
+      window.addEventListener('online', () => { if (appData.webhookUrl) pushToGoogleSheet(); });
+
+      document.getElementById('export-csv-btn').addEventListener('click', async () => {
+        const dateStr = new Date().toISOString().slice(0, 10);
+        const total = appData.cards.reduce((sum, c) => sum + c.count, 0);
+        const headers = ['Date', ...appData.cards.map(c => '"' + c.name.replace(/"/g, '""') + '"'), 'Total'];
+        const values = [dateStr, ...appData.cards.map(c => c.count), total];
+        const csvContent = headers.join(',') + '\n' + values.join(',');
+        const fileName = 'tally_' + dateStr + '.csv';
+        const file = new File([csvContent], fileName, { type: 'text/csv' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ files: [file], title: 'Shift Tally Export', text: 'Shift tally counts for ' + dateStr }); return; } catch (e) {}
+        }
+        const url = URL.createObjectURL(file);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      async function applyWakeLock() {
+        if ('wakeLock' in navigator) {
+          if (appData.wakeLock && !wakeLockObj) {
+            try { wakeLockObj = await navigator.wakeLock.request('screen'); } catch (e) {}
+          } else if (!appData.wakeLock && wakeLockObj) {
+            wakeLockObj.release();
+            wakeLockObj = null;
+          }
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && appData.wakeLock) { wakeLockObj = null; applyWakeLock(); }
+      });
+
+      renderGrid();
+      updateSyncStatus();
+      applyWakeLock();
+    });
+  </script>
+</body>
+</html>
