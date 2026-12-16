@@ -68,20 +68,9 @@
 
     .icon-btn:active { opacity: 0.75; }
 
-    .header-center {
-      text-align: center;
-    }
-
-    .header-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-    }
-
-    .sync-status {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .header-center { text-align: center; }
+    .header-title { font-size: 1.1rem; font-weight: 700; }
+    .sync-status { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
 
     /* 2-Column Grid */
     main {
@@ -274,6 +263,7 @@
       cursor: pointer;
       color: #ffffff;
       background: #2c2c2e;
+      width: 100%;
     }
 
     .action-btn.primary {
@@ -307,7 +297,7 @@
       <div class="header-title">Shift Tally</div>
       <div class="sync-status" id="sync-status">Local Only</div>
     </div>
-    <button class="icon-btn" id="global-settings-btn" title="Settings & Export">&#9881;</button>
+    <button class="icon-btn" id="global-settings-btn" title="Settings & Master Reset">&#9881;</button>
   </header>
 
   <main id="tally-grid"></main>
@@ -359,24 +349,21 @@
     </div>
   </div>
 
-  <!-- Global Settings & Export Modal -->
+  <!-- Global Settings, Export & Master Reset Modal -->
   <div class="modal-backdrop" id="global-modal">
     <div class="modal">
       <h2>
-        <span>App Settings & Export</span>
+        <span>Settings & Master Reset</span>
         <button class="icon-btn" style="width:34px;height:34px;font-size:1.1rem;" onclick="closeModals()">&times;</button>
       </h2>
 
+      <button class="action-btn danger" id="master-reset-btn">Master Reset (Zero All &amp; New Sheet Row)</button>
+      <hr class="divider" />
+
       <div class="field">
-        <label>Google Sheets Web App URL (Optional)</label>
-        <input type="url" id="webhook-url" placeholder="https://google.com..." />
+        <label>Google Sheets Web App URL</label>
+        <input type="url" id="webhook-url" placeholder="https://google.com" />
       </div>
 
       <div class="toggle-row">
         <span>Vibrate on tap</span>
-        <input type="checkbox" id="vibrate-toggle" style="width:20px;height:20px;" />
-      </div>
-
-      <div class="toggle-row">
-        <span>Keep screen awake</span>
-        <input type="checkbox" id="wakelock-toggle" style="width:20px;height:20px;" />
