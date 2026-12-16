@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0d0d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Shift Tally</title>
+  <link rel="manifest" id="manifest-placeholder" />
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --header-bg: #161616;
+      --border: #2c2c2c;
+      --text: #ffffff;
+      --muted: #a0a0a0;
+      --yellow-btn: #eab308;
+      --yellow-btn-active: #ca8a04;
+      --card-black: #18181b;
+      --card-blue: #0f2942;
+      --card-green: #0f3622;
+      --card-orange: #431d07;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .icon-btn {
+      background: #262626;
+      color: #ffffff;
+      border: 1px solid #3a3a3a;
+      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:active { opacity: 0.75; }
+
+    .header-center {
+      text-align: center;
+    }
+
+    .header-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .sync-status {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 2-Column Grid */
+    main {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    /* Tally Card */
+    .tally-card {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: background-color 0.2s ease;
+    }
+
+    .bg-black { background-color: var(--card-black); }
+    .bg-blue { background-color: var(--card-blue); }
+    .bg-green { background-color: var(--card-green); }
+    .bg-orange { background-color: var(--card-orange); }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      word-break: break-word;
+      line-height: 1.25;
+      padding-top: 4px;
+    }
+
+    .card-menu-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-count {
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-align: center;
+      margin: 14px 0;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    /* Yellow Addition Button with White Text */
+    .add-btn {
+      width: 100%;
+      background: var(--yellow-btn);
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.05s, background-color 0.1s;
+    }
+
+    .add-btn:active {
+      background: var(--yellow-btn-active);
+      transform: scale(0.98);
+    }
+
+    /* Button Sizes: 1x, 1.5x, 2x */
+    .size-1 { height: 54px; font-size: 1.4rem; }
+    .size-1-5 { height: 81px; font-size: 1.75rem; }
+    .size-2 { height: 108px; font-size: 2.1rem; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #1c1c1e;
+      border: 1px solid #333;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .field input[type="text"],
+    .field input[type="number"],
+    .field input[type="url"] {
+      background: #121212;
+      border: 1px solid #383838;
+      border-radius: 10px;
+      padding: 12px;
+      color: #ffffff;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    .option-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .color-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid #383838;
+      background: #121212;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      border-color: var(--yellow-btn);
+      background: #2a2510;
+    }
+
+    .action-btn {
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ffffff;
+      background: #2c2c2e;
+    }
+
+    .action-btn.primary {
+      background: var(--yellow-btn);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    .action-btn.danger {
+      background: #7f1d1d;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #2e2e2e;
+      margin: 4px 0;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button class="icon-btn" id="add-category-btn" title="Add Category">+</button>
+    <div class="header-center">
+      <div class="header-title">Shift Tally</div>
+      <div class="sync-status" id="sync-status">Local Only</div>
+    </div>
+    <button class="icon-btn" id="global-settings-btn" title="Settings & Export">&#9881;</button>
+  </header>
+
+  <main id="tally-grid"></main>
+
+  <!-- Per-Card Hamburger Settings Modal -->
+  <div class="modal-backdrop" id="card-modal">
+    <div class="modal">
+      <h2>
+        <span>Category Settings</span>
+        <button class="icon-btn" style="width:34px;height:34px;font-size:1.1rem;" onclick="closeModals()">&times;</button>
+      </h2>
+
+      <div class="field">
+        <label>Category Name</label>
+        <input type="text" id="edit-name" placeholder="e.g., Floor Drops" />
+      </div>
+
+      <div class="field">
+        <label>Addition Increment (+)</label>
+        <input type="number" id="edit-increment" min="1" step="1" value="1" />
+      </div>
+
+      <div class="field">
+        <label>Addition Button Size</label>
+        <div class="option-group" id="size-options">
+          <button type="button" class="pill-btn" data-size="1">1x</button>
+          <button type="button" class="pill-btn" data-size="1.5">1.5x</button>
+          <button type="button" class="pill-btn" data-size="2">2x</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Box Background Color</label>
+        <div class="color-group" id="color-options">
+          <button type="button" class="pill-btn" data-color="black" style="background:#18181b;">Black</button>
+          <button type="button" class="pill-btn" data-color="blue" style="background:#0f2942;">Dark Blue</button>
+          <button type="button" class="pill-btn" data-color="green" style="background:#0f3622;">Dark Green</button>
+          <button type="button" class="pill-btn" data-color="orange" style="background:#431d07;">Dark Orange</button>
+        </div>
+      </div>
+
+      <button class="action-btn primary" id="save-card-btn">Save Changes</button>
+      <hr class="divider" />
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+        <button class="action-btn" id="undo-tap-btn">-1 Increment</button>
+        <button class="action-btn" id="reset-card-btn">Reset to 0</button>
+      </div>
+      <button class="action-btn danger" id="delete-card-btn">Delete Category</button>
+    </div>
+  </div>
+
+  <!-- Global Settings & Export Modal -->
+  <div class="modal-backdrop" id="global-modal">
+    <div class="modal">
+      <h2>
+        <span>App Settings & Export</span>
+        <button class="icon-btn" style="width:34px;height:34px;font-size:1.1rem;" onclick="closeModals()">&times;</button>
+      </h2>
+
+      <div class="field">
+        <label>Google Sheets Web App URL (Optional)</label>
+        <input type="url" id="webhook-url" placeholder="https://google.com..." />
+      </div>
+
+      <div class="toggle-row">
+        <span>Vibrate on tap</span>
+        <input type="checkbox" id="vibrate-toggle" style="width:20px;height:20px;" />
+      </div>
+
+      <div class="toggle-row">
+        <span>Keep screen awake</span>
+        <input type="checkbox" id="wakelock-toggle" style="width:20px;height:20px;" />
