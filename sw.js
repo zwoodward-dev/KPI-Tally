@@ -1,6 +1,6 @@
 #### 2. `sw.js`
 ```javascript
-const CACHE_NAME = 'shift-tally-v1';
+const CACHE_NAME = 'shift-tally-v4';
 const ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', (e) => {
