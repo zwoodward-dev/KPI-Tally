@@ -342,10 +342,23 @@
         closeModals();
       });
 
-      document.getElementById('master-reset-btn').addEventListener('click', () => {
-        if (confirm('Master Reset: Zero all tallies and start a new row on your Google Sheet?')) {
+           document.getElementById('tally-reset-btn').addEventListener('click', () => {
+        if (confirm('Tally Reset: Zero all tallies and start a new row on your Google Sheet?')) {
           appData.sessionId = generateSessionId();
           appData.cards.forEach(c => c.count = 0);
+          saveData(false);
+          renderGrid();
+          closeModals();
+          if (appData.webhookUrl) pushToGoogleSheet();
+        }
+      });
+
+      document.getElementById('master-reset-btn').addEventListener('click', () => {
+        if (confirm('Master Reset: Delete all extra categories, reset back to a single Category 1 box, and start a new sheet row?')) {
+          appData.sessionId = generateSessionId();
+          appData.cards = [
+            { id: 'cat_1', name: 'Category 1', count: 0, increment: 1, size: '1', color: 'black' }
+          ];
           saveData(false);
           renderGrid();
           closeModals();
