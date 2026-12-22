@@ -34,6 +34,9 @@
     .card-count { font-size: 2.75rem; font-weight: 800; color: #fff; text-align: center; margin: 14px 0; font-variant-numeric: tabular-nums; line-height: 1; }
     .add-btn { width: 100%; background: var(--yellow-btn); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.65); border: none; border-radius: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; user-select: none; }
     .add-btn:active { background: var(--yellow-btn-active); transform: scale(0.98); }
+    .btn-row { display: flex; align-items: flex-end; gap: 8px; width: 100%; }
+    .sub-btn { width: 44px; height: 38px; flex-shrink: 0; font-size: 1rem; background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; user-select: none; }
+    .sub-btn:active { background: rgba(255,255,255,0.26); transform: scale(0.98); }
     .size-1 { height: 54px; font-size: 1.4rem; }
     .size-1-5 { height: 81px; font-size: 1.75rem; }
     .size-2 { height: 108px; font-size: 2.1rem; }
@@ -215,6 +218,22 @@
           countDiv.className = 'card-count';
           countDiv.textContent = card.count;
 
+                    const btnRow = document.createElement('div');
+          btnRow.className = 'btn-row';
+
+          const subBtn = document.createElement('button');
+          subBtn.type = 'button';
+          subBtn.className = 'sub-btn';
+          subBtn.textContent = '-1';
+          subBtn.addEventListener('click', () => {
+            if (card.count > 0) {
+              card.count = Math.max(0, card.count - 1);
+              if (appData.vibrate && navigator.vibrate) navigator.vibrate(15);
+              saveData(true);
+              renderGrid();
+            }
+          });
+
           const addBtn = document.createElement('button');
           addBtn.type = 'button';
           addBtn.className = 'add-btn ' + sizeClass;
@@ -226,9 +245,12 @@
             renderGrid();
           });
 
+          btnRow.appendChild(subBtn);
+          btnRow.appendChild(addBtn);
+
           div.appendChild(topDiv);
           div.appendChild(countDiv);
-          div.appendChild(addBtn);
+          div.appendChild(btnRow);
           gridEl.appendChild(div);
         });
       }
